@@ -2,3 +2,7 @@ Sys.setenv(CGM_PROJECT_ROOT=getwd())
 testthat::test_file('tests/testthat/test-audit.R',stop_on_failure=TRUE)
 
 testthat::test_file("tests/testthat/test-preprocessing.R",stop_on_failure=TRUE)
+
+testthat::test_file("tests/testthat/test-smoothing.R",stop_on_failure=TRUE)
+
+testthat::test_file("tests/testthat/test-eda.R",stop_on_failure=TRUE)

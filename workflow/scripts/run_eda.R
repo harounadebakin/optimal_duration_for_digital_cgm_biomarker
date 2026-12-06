@@ -1,0 +1,23 @@
+source('R/functional_eda.R'); library(ggplot2)
+a <- commandArgs(TRUE); out <- a[2]; figs <- a[3]; dir.create(out,recursive=TRUE,showWarnings=FALSE); dir.create(figs,recursive=TRUE,showWarnings=FALSE)
+x <- read.csv(file.path(a[1],'fitted.csv')); x <- x[x$basis=='spline',]; stopifnot(!anyDuplicated(x[c('subject','device','date','minute')]))
+cores <- max(1L,as.integer(a[4])); jobs <- expand.grid(device=sort(unique(x$device)),centered=c(FALSE,TRUE),stringsAsFactors=FALSE)
+res <- parallel::mclapply(seq_len(nrow(jobs)),function(i){ j <- jobs[i,]; z <- functional_eda(x[x$device==j$device,],j$centered); lapply(z,function(d) transform(d,device=j$device,representation=if(j$centered) 'shape' else 'level')) },mc.cores=min(cores,nrow(jobs)),mc.preschedule=FALSE)
+stopifnot(!any(vapply(res,inherits,logical(1),'try-error')))
+for(n in names(res[[1]])) write.csv(do.call(rbind,lapply(res,`[[`,n)),file.path(out,paste0(n,'.csv')),row.names=FALSE)
+l <- x[x$device=='Libre GL',]; d <- x[x$device=='Dexcom GL',]; p <- merge(l[c('subject','date','minute','fitted')],d[c('subject','date','minute','fitted')],by=c('subject','date','minute'),suffixes=c('_libre','_dexcom')); p$difference <- p$fitted_libre-p$fitted_dexcom
+# Restrict to common fixed cohort automatically through intersection of fitted records.
+paired <- aggregate(difference~subject+minute,p,mean); paired <- aggregate(difference~minute,paired,mean); write.csv(paired,file.path(out,'paired_profile.csv'),row.names=FALSE); write.csv(data.frame(participants=length(unique(p$subject)),days=nrow(unique(p[c('subject','date')])),grid_rows=nrow(p)),file.path(out,'paired_summary.csv'),row.names=FALSE)
+read <- function(n) read.csv(file.path(out,paste0(n,'.csv')))
+save <- function(n,p){ p <- p+theme_bw(base_size=11); ggsave(file.path(figs,paste0(n,'.png')),p,width=10,height=6,dpi=300); ggsave(file.path(figs,paste0(n,'.pdf')),p,width=10,height=6) }
+f <- read('profile'); m <- read('means'); s <- read('surface'); e <- read('eigenvalues'); ef <- read('eigenfunctions'); lag <- read('lag'); dist <- read('distance')
+save('01_mean',ggplot(f,aes(minute/60,mean,color=device))+geom_line()+facet_wrap(~representation,scales='free_y')+labs(x='Released hour',y='Mean glucose (mg/dL)'))
+save('02_participant_means',ggplot(m,aes(minute/60,value,group=subject))+geom_line(alpha=.3,color='#0072B2')+facet_grid(representation~device,scales='free_y')+labs(x='Released hour',y='Participant mean (mg/dL)'))
+save('03_variability',ggplot(f,aes(minute/60))+geom_line(aes(y=between_sd,color='Participant means'))+geom_line(aes(y=within_sd,color='Within participant'))+facet_grid(representation~device)+labs(x='Released hour',y='Descriptive SD (mg/dL)',color=NULL))
+for(v in c('covariance','correlation')) save(paste0('04_',v),ggplot(s,aes(t1/60,t2/60,fill=.data[[v]]))+geom_raster()+scale_fill_gradient2(low='#0072B2',high='#D55E00',mid='white')+facet_grid(representation+level~device)+coord_equal()+labs(x='Released hour',y='Released hour'))
+save('05_lag',ggplot(lag,aes(lag,cross,color=device))+geom_line()+geom_point()+facet_wrap(~representation)+labs(x='Calendar lag (days)',y='Residual cross-product (mg/dL squared)'))
+save('06_eigenvalues',ggplot(subset(e,component<=20),aes(component,pmax(eigenvalue,0),color=level))+geom_line()+geom_point()+facet_grid(representation~device,scales='free_y')+labs(y='Descriptive eigenvalue'))
+save('07_eigenfunctions',ggplot(ef,aes(minute/60,value,color=factor(component)))+geom_line()+facet_grid(representation+level~device)+labs(x='Released hour',y='Eigenfunction',color='Component'))
+save('08_distance',ggplot(dist,aes(device,distance,fill=device))+geom_boxplot()+facet_wrap(~representation)+labs(y='Distance to own mean (mg/dL)')+theme(legend.position='none'))
+save('09_paired',ggplot(paired,aes(minute/60,difference))+geom_hline(yintercept=0,lty=2)+geom_line(color='#0072B2')+labs(x='Released hour',y='Libre minus Dexcom (mg/dL)'))
+writeLines(capture.output(sessionInfo()),file.path(out,'session_info.txt'))

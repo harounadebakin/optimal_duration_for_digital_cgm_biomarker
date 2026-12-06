@@ -50,6 +50,6 @@ Bootstrap: use exactly 2000 participant resamples, seed 20261206, type-1 quantil
 
 ## Provenance gate
 
-The supplied dictionary states timestamps are randomly shifted, without specifying whole-day offsets. Public-release equivalence is not established. Phase 3 may audit released timestamp bins provisionally; no biological clock-time interpretation or Phase 4 smoothing until provenance is verified. Official-release hash comparison is optional. Obtain applicable timestamp documentation or author confirmation before biological clock-time interpretation. Do not substitute public data for analytical input.
+The supplied dictionary states timestamps are randomly shifted, without specifying whole-day offsets. Public-release equivalence is not established. Phase 3 may audit released timestamp bins provisionally; no biological clock-time interpretation until provenance is verified; Phase 4 released-time representation diagnostics may proceed provisionally. Official-release hash comparison is optional. Obtain applicable timestamp documentation or author confirmation before biological clock-time interpretation. Do not substitute public data for analytical input.
 
 ## References

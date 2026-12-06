@@ -1,0 +1,18 @@
+---
+title: "Phase 5: Exploratory functional structure"
+---
+Released-time analysis only. Equal participant weighting. Participant mean covariance includes finite-day variability and is not a latent between-person covariance estimate. Within-person covariance is the average of individual sample covariance matrices. Calendar-lag cross-products use residuals centered by each participant's observed mean, which can induce negative dependence; they are descriptive, not estimates of the latent AR(1) parameter. Shape analysis subtracts each day's normalized grid mean. Eigenanalysis uses the normalized grid inner product; signs and near-tied eigenspaces are not uniquely identified. Distances to own mean are descriptive flags, not exclusions. Matched device differences use common observed eligible dates, with equal participant weights. No ICC or sufficiency threshold is estimated. No synthetic data.
+
+```{r}
+knitr::kable(read.csv('results/eda/summary.csv'))
+knitr::kable(read.csv('results/eda/paired_summary.csv'))
+knitr::kable(read.csv('results/eda/lag.csv'))
+```
+
+```{r}
+#| echo: false
+#| results: asis
+for (p in sort(list.files('results/figures/phase5',pattern='[.]png$',full.names=TRUE))) {
+ cat('\n\n'); print(knitr::include_graphics(p)); cat('\n\n')
+}
+```

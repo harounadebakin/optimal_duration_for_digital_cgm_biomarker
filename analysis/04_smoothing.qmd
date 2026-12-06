@@ -1,0 +1,41 @@
+---
+title: "Phase 4: Released-time functional representation"
+---
+Provisional released-time analysis only. Biological clock alignment is not verified. This explicitly permits representation diagnostics before provenance resolution, superseding the earlier smoothing hold; no biological interpretation or reliability estimation is authorized. All eligible days of each device-specific fixed cohort are used. Eight contiguous interior holdout blocks retain both endpoints. Selection minimizes participant-balanced mean squared prediction error, with ties favoring smaller basis and stronger penalty. Penalty is scaled by the ratio of design and penalty traces. Fourier is a periodic sensitivity, not an assumed biological constraint. Predictions at missing interior points are model estimates, not replacement observations. Selection and evaluation use the same dataset; errors are descriptive, not external validation. No clipping.
+
+```{r}
+s <- read.csv('results/smoothing/selected.csv')
+d <- read.csv('results/smoothing/diagnostics.csv')
+knitr::kable(s)
+knitr::kable(aggregate(cbind(rmse,mae,peak_error,trough_error,endpoint_error,outside_range)~device+basis,d,mean))
+knitr::kable(aggregate(cbind(rmse,endpoint_error,outside_range)~device+basis,d,max))
+boxplot(peak_error~interaction(device,basis),d,las=2,ylab='Peak error (mg/dL)')
+boxplot(endpoint_error~interaction(device,basis),d,las=2,ylab='Maximum endpoint error (mg/dL)')
+```
+Review peak attenuation, boundary errors, candidate-grid edge selections and out-of-range predictions before approving the representation. No clinical acceptance thresholds are assumed.
+
+## Expanded search
+
+The expanded grid retains all original candidates. Selection remains based on participant-balanced blocked RMSE; peak diagnostics are descriptive and do not change the selection rule. All training and full-fit systems must have reciprocal condition number above 1e-12 (a numerical safeguard, not a clinical threshold). The workflow stops on failure.
+
+```{r}
+a <- read.csv('results/smoothing/scores.csv')
+for (x in split(a,interaction(a$device,a$basis))) {
+  x <- x[order(x$cv_rmse),]
+  print(knitr::kable(head(x,10)))
+}
+```
+
+Review remaining boundary selections and peak-error tradeoffs before final approval.
+
+## Functional representation figures
+
+Examples are selected separately per device by nearest-to-median spline reconstruction RMSE, with ties resolved by participant and date. All plotted glucose values derive from the uploaded dataset; basis functions are mathematical functions, not simulated observations. Sensitivity panels vary one parameter at a time, holding the other at its selected value. The plotted orthonormal basis is scaled for the normalized grid inner product.
+
+```{r}
+#| echo: false
+#| results: asis
+for (p in sort(list.files('results/figures/phase4',pattern='[.]png$',full.names=TRUE))) {
+  cat('\n\n'); print(knitr::include_graphics(p)); cat('\n\n')
+}
+```
