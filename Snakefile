@@ -11,10 +11,15 @@ rule all:
         "results/provenance/archive_verification.json",
         "results/reports/phase0.html",
         "results/reports/phase1.html",
-        "results/reports/phase2.html"
+        "results/reports/phase2.html",
+        "results/phase3_feasibility",
+        "results/reports/phase3.html"
 
 include: "workflow/rules/integrity.smk"
 include: "workflow/rules/reporting.smk"
 
 include: "workflow/rules/audit.smk"
 include: "workflow/rules/statistical_analysis_plan.smk"
+include: "workflow/rules/phase3_feasibility.smk"
+
+include: "workflow/rules/preprocessing.smk"

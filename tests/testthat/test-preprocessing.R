@@ -1,0 +1,12 @@
+testthat::test_that('actual preprocessing outputs satisfy grid and window invariants', {
+  root <- Sys.getenv('CGM_PROJECT_ROOT',unset=getwd())
+  p <- file.path(root,'results/preprocessing')
+  testthat::skip_if_not(dir.exists(p), 'Run reproduction first')
+  g <- read.csv(file.path(p,'trajectories.csv')); w <- read.csv(file.path(p,'windows.csv')); a <- read.csv(file.path(p,'daily.csv')); cohort <- read.csv(file.path(p,'cohort.csv'))
+  testthat::expect_equal(nrow(g),96L*sum(tolower(as.character(a$eligible))=='true'))
+  testthat::expect_false(anyDuplicated(g[c('subject','device','date','minute')])>0)
+  testthat::expect_true(all(g$observed==!is.na(g$glucose)))
+  testthat::expect_true(all(g$glucose[g$observed]>=40 & g$glucose[g$observed]<=400))
+  testthat::expect_true(all(as.integer(as.Date(w$end)-as.Date(w$start))==w$duration-1L))
+  testthat::expect_true(all(tapply(cohort$included,cohort$device,sum)>=41))
+})

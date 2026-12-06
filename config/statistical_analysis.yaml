@@ -1,8 +1,8 @@
-status: approved_framework_pending_estimator_validation
+status: approved_pending_provenance_and_estimator_validation
 primary_device: Libre GL
 secondary_device: Dexcom GL
 coverage: 0.9
-exclude_edge_days: true
+exclude_edge_days: false
 duration_days:
 - 1
 - 2

@@ -27,7 +27,7 @@ required:
 properties:
   status:
     type: string
-    const: approved_framework_pending_estimator_validation
+    const: approved_pending_provenance_and_estimator_validation
   primary_device:
     type: string
     const: Libre GL
@@ -39,7 +39,7 @@ properties:
     const: 0.9
   exclude_edge_days:
     type: boolean
-    const: true
+    const: false
   duration_days:
     type: array
     const:

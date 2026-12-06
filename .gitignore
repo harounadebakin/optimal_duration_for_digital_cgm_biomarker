@@ -80,3 +80,5 @@ Thumbs.db
 /ignored_files.txt
 /directory_sizes.txt
 /git_status.txt
+
+/.quarto/
