@@ -67,3 +67,16 @@ Thumbs.db
 # Windows download metadata
 *:Zone.Identifier
 *:Zone.Identifier:*
+
+**/*.quarto_ipynb
+
+# Generated root report
+/phase2.html
+
+# Local repository inspection artifacts
+/repo_structure.txt
+/tracked_files.txt
+/untracked_files.txt
+/ignored_files.txt
+/directory_sizes.txt
+/git_status.txt

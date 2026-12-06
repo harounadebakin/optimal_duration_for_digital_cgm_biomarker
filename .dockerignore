@@ -47,3 +47,21 @@
 # Windows download metadata
 **/*:Zone.Identifier
 **/*:Zone.Identifier:*
+
+# Research decision and validation documentation
+!logs/
+!logs/methodological_decisions.md
+!logs/phase*_validation.md
+
+# Additional generated files
+**/.Rhistory
+**/.RData
+**/.Ruserdata
+**/.Rproj.user
+**/Rplots.pdf
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/*.quarto_ipynb
+**/*.tmp
+**/.DS_Store

@@ -24,7 +24,9 @@ r-lme4 = { version = "==2.0_6", build = "r45h3697838_0" }
 [tasks]
 reproduce = "snakemake --cores 1 --rerun-incomplete"
 verify = "snakemake --cores 1 verify_archive"
-test = "python -m unittest discover -s tests -v"
+test-python = "python -m unittest discover -s tests -v"
+test-r = "Rscript --vanilla workflow/scripts/test_audit.R"
+test = { depends-on = ["test-python", "test-r"] }
 dry-run = "snakemake --cores 1 --dry-run"
 lint = "snakemake --lint"
 dag = "snakemake --dag"

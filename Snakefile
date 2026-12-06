@@ -1,14 +1,20 @@
 configfile: "config/config.yaml"
 from snakemake.utils import validate
 validate(config, "config/config.schema.yaml")
+import yaml
+with open("config/statistical_analysis.yaml") as sap_file:
+    sap_settings = yaml.safe_load(sap_file)
+validate(sap_settings, "config/statistical_analysis.schema.yaml")
 
 rule all:
     input:
         "results/provenance/archive_verification.json",
         "results/reports/phase0.html",
-        "results/reports/phase1.html"
+        "results/reports/phase1.html",
+        "results/reports/phase2.html"
 
 include: "workflow/rules/integrity.smk"
 include: "workflow/rules/reporting.smk"
 
 include: "workflow/rules/audit.smk"
+include: "workflow/rules/statistical_analysis_plan.smk"

@@ -1,0 +1,110 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+type: object
+additionalProperties: false
+required:
+- status
+- primary_device
+- secondary_device
+- coverage
+- exclude_edge_days
+- duration_days
+- fixed_cohort_min_run
+- grid_minutes
+- sensitivity_grid_minutes
+- coverage_sensitivity
+- reliability_threshold
+- sensitivity_thresholds
+- bootstrap_replicates
+- bootstrap_seed
+- minimum_cohort_size
+- maximum_internal_gap_minutes
+- minimum_grid_coverage
+- require_grid_endpoints
+- additional_interpolation
+- confidence_level
+- temporal_model
+- gap_sensitivity_minutes
+properties:
+  status:
+    type: string
+    const: approved_framework_pending_estimator_validation
+  primary_device:
+    type: string
+    const: Libre GL
+  secondary_device:
+    type: string
+    const: Dexcom GL
+  coverage:
+    type: number
+    const: 0.9
+  exclude_edge_days:
+    type: boolean
+    const: true
+  duration_days:
+    type: array
+    const:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+  fixed_cohort_min_run:
+    type: integer
+    const: 9
+  grid_minutes:
+    type: integer
+    const: 15
+  sensitivity_grid_minutes:
+    type: integer
+    const: 30
+  coverage_sensitivity:
+    type: array
+    const:
+    - 0.7
+    - 0.8
+    - 1.0
+  reliability_threshold:
+    type: number
+    const: 0.9
+  sensitivity_thresholds:
+    type: array
+    const:
+    - 0.75
+    - 0.8
+    - 0.95
+  bootstrap_replicates:
+    type: integer
+    const: 2000
+  bootstrap_seed:
+    type: integer
+    const: 20261206
+  minimum_cohort_size:
+    type: integer
+    const: 41
+  maximum_internal_gap_minutes:
+    type: integer
+    const: 30
+  minimum_grid_coverage:
+    type: number
+    const: 0.9
+  require_grid_endpoints:
+    type: boolean
+    const: true
+  additional_interpolation:
+    type: boolean
+    const: false
+  confidence_level:
+    type: number
+    const: 0.95
+  temporal_model:
+    type: string
+    const: separable_ar1
+  gap_sensitivity_minutes:
+    type: array
+    const:
+    - 15
+    - 60
