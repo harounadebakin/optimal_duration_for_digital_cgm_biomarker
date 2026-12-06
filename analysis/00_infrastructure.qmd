@@ -1,0 +1,14 @@
+---
+title: "Phase 0 — Infrastructure verification"
+engine: knitr
+---
+
+This report concerns archive integrity only. No empirical analysis has been performed.
+
+```{r}
+#| echo: true
+verification <- jsonlite::fromJSON("results/provenance/archive_verification.json")
+knitr::kable(data.frame(field = names(verification), value = unlist(verification)))
+```
+
+This report records the infrastructure checkpoint; later phases have separate reports.

@@ -1,0 +1,2 @@
+# Contributing
+Use Pixi and Snakemake. Keep statistical functions in R/, entry scripts in workflow/scripts/, and methods in Quarto. Run `pixi run test`, `pixi run lint` and `pixi run dry-run` before review. Never commit participant data, fabricate results or introduce simulated glucose data. Record scientific decisions before inspecting outcomes. Changes to the estimand or primary analysis require documented review.

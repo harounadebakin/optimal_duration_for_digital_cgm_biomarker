@@ -1,0 +1,69 @@
+# Pixi and workflow environments
+.pixi/
+.snakemake/
+.venv/
+venv/
+
+# R and RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+Rplots.pdf
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Quarto generated files
+.quarto/
+_freeze/
+_site/
+*_cache/
+*_files/
+/analysis/*.html
+/docs/*.html
+/manuscript/*.html
+
+# Research data (retain directory markers)
+/data/raw/**
+/data/interim/**
+/data/processed/**
+!/data/raw/.gitkeep
+!/data/interim/.gitkeep
+!/data/processed/.gitkeep
+
+# Generated results and local execution records
+/results/
+/logs/execution/
+/logs/session_info.txt
+*.log
+
+# Archives, backups and local secrets
+*.zip
+*.tar.gz
+*.bak
+*.tmp
+*~
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep reproducibility inputs versioned
+!/pixi.toml
+!/pixi.lock
+
+# Windows download metadata
+*:Zone.Identifier
+*:Zone.Identifier:*

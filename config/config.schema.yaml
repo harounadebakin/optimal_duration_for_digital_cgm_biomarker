@@ -1,0 +1,8 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+additionalProperties: false
+required: [project_phase, archive, sha256]
+properties:
+  project_phase: {type: integer, const: 1}
+  archive: {type: string, minLength: 1}
+  sha256: {type: string, pattern: '^[a-f0-9]{64}$'}

@@ -1,0 +1,24 @@
+name: Infrastructure checks
+on: [push, pull_request]
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q workflow/scripts tests
+      - run: python -m unittest discover -s tests -v
+  locked-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        if: ${{ hashFiles('pixi.lock') != '' }}
+        with:
+          locked: true
+      - if: ${{ hashFiles('pixi.lock') != '' }}
+        run: pixi run lint
+      - if: ${{ hashFiles('pixi.lock') != '' }}
+        run: pixi run docs

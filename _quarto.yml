@@ -1,0 +1,9 @@
+project:
+  type: default
+  execute-dir: project
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  error: false

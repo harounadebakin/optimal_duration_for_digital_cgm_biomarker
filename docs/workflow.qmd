@@ -1,0 +1,4 @@
+---
+title: "Workflow architecture"
+---
+Pixi manages dependencies; the root Snakefile orchestrates modular rules; R performs scientific analysis; Quarto reads verified outputs. Phase 0 implements archive verification and a report. Phases 1–11 will extend the DAG. No synthetic empirical data are permitted.

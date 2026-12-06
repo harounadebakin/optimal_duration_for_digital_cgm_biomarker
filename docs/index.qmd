@@ -1,0 +1,4 @@
+---
+title: "Project documentation"
+---
+See [reproduction](reproducibility.qmd) and [workflow](workflow.qmd). Current scope: Phase 0 only.
