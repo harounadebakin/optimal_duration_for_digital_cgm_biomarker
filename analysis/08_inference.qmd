@@ -1,0 +1,16 @@
+---
+title: 'Phase 8: Conditional inference and functional agreement'
+format:
+  html:
+    embed-resources: true
+---
+Candidate original-basis marginal REML; biological clock-time provenance and final model acceptance remain unresolved. The simultaneous lower band uses the unstudentized maximum bootstrap deviation over nine durations. Pointwise intervals are percentile intervals, not simultaneous. The disjoint reference uses the remaining days of the longest contiguous run; its duration varies with D, and it is neither independent under temporal dependence nor ground truth. No unconditional sufficiency claim is made.
+
+```{r}
+root <- normalizePath(if(file.exists('Snakefile')) '.' else '..')
+knitr::kable(read.csv(file.path(root,'results/phase8/inference.csv')))
+knitr::kable(read.csv(file.path(root,'results/phase8/decision.csv')))
+knitr::kable(read.csv(file.path(root,'results/phase8/agreement_summary.csv')))
+knitr::kable(read.csv(file.path(root,'results/phase8/mfpca_checks.csv')))
+knitr::include_graphics(list.files(file.path(root,'results/figures/phase8'),pattern='[.]png$',full.names=TRUE))
+```

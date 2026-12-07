@@ -1,0 +1,3 @@
+atomic_rds<-function(x,p){t<-tempfile(tmpdir=dirname(p)); saveRDS(x,t); stopifnot(file.rename(t,p))}
+atomic_csv<-function(x,p){t<-tempfile(tmpdir=dirname(p)); write.csv(x,t,row.names=FALSE); stopifnot(file.rename(t,p))}
+phase8_fit<-function(Y,g,m){ev<-function(r)fast_all(Y,g,r,1L,m); obj<-function(r)sum(ev(r)[,'objective']); grid<-seq(-.98,.98,length.out=21); j<-which.min(vapply(grid,obj,0.0)); o<-optimize(obj,range(grid[max(1,j-1):min(21,j+1)]),tol=1e-5); r<-c(grid[j],o$minimum,0); r<-r[which.min(vapply(r,obj,0.0))]; h<-ev(r); b<-sum(h[,'b']); w<-sum(h[,'w']); a<-sapply(1:9,function(D){k<-seq_len(D-1);(D+2*sum((D-k)*r^k))/D^2}); stopifnot(b>=0,w>=0,b+w>0); c(rho=r,VB=b,VW=w,setNames(b/(b+a*w),paste0('D',1:9)))}
