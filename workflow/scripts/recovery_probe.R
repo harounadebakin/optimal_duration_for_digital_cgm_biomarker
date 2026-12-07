@@ -1,0 +1,5 @@
+source('R/multilevel.R'); source('R/optimized_bcd.R'); source('R/phase8.R')
+p<-commandArgs(TRUE)[1]; dir.create(p,showWarnings=FALSE)
+x<-subset(read.csv('results/smoothing/fitted.csv'),basis=='spline' & device=='Libre GL'); x<-x[order(x$subject,x$date,x$minute),]; k<-unique(x[c('subject','date')]); X<-matrix(x$fitted,ncol=96,byrow=TRUE); Q<-as.matrix(read.csv('results/smoothing/basis_Libre_spline.csv')[,-1]); Y<-X%*%Q/sqrt(96); g<-make_groups(k$subject,k$date); W<-as.matrix(read.csv('results/phase8/weights.csv')[,-1]); storage.mode(W)<-'integer'
+for(j in 1:2){f<-file.path(p,sprintf('rep_%04d.rds',j)); if(file.exists(f)){z<-readRDS(f);stopifnot(identical(z$id,as.integer(j)),identical(z$weights,W[,j]));next}; atomic_rds(list(id=as.integer(j),weights=W[,j],value=phase8_fit(Y,g,W[,j])),f); if(j==1 && Sys.getenv('PROBE_PAUSE')=='1') Sys.sleep(120)}
+for(j in 1:2){z<-readRDS(file.path(p,sprintf('rep_%04d.rds',j))); a<-readRDS(sprintf('results/phase8_checkpoints/rep_%04d.rds',j));stopifnot(isTRUE(all.equal(z,a,tolerance=1e-8)))}

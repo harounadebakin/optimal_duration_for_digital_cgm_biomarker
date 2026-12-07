@@ -1,0 +1,46 @@
+name: Locked environment and opt-in reproduction
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_reproduction:
+        description: Run full workflow on authorized self-hosted Linux runner with exact archive
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          locked: true
+      - run: pixi run --locked test
+      - run: git diff --check
+  reproduce:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_reproduction
+    runs-on: [self-hosted, linux, cgm-reproduction]
+    timeout-minutes: 720
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          locked: true
+      - name: Verify authorized local archive
+        env:
+          ARCHIVE: ${{ vars.CGM_ARCHIVE_PATH }}
+        run: |
+          test -n "$ARCHIVE"
+          mkdir -p data/raw
+          cp "$ARCHIVE" 'data/raw/cgmacros(1).zip'
+          echo '9279358e4084a56a27ccb2ab75e9dc3e46033ca381300fc51d2c9f0db3d2a30a  data/raw/cgmacros(1).zip' | sha256sum -c -
+      - run: pixi run --locked dry-run
+      - run: pixi run --locked test
+      - run: pixi run --locked snakemake --cores 2 --rerun-incomplete
+      - run: pixi run --locked reproduce
+      - run: pixi run --locked test
