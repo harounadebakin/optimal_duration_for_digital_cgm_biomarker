@@ -16,7 +16,8 @@ rule all:
         "results/reports/phase3.html",
         "results/reports/phase4.html",
         "results/reports/phase5.html",
-        "results/reports/phase6.html"
+        "results/reports/phase6.html",
+        "results/reports/phase7.html"
 
 include: "workflow/rules/integrity.smk"
 include: "workflow/rules/reporting.smk"
@@ -32,3 +33,5 @@ include: "workflow/rules/smoothing.smk"
 include: "workflow/rules/eda.smk"
 
 include: "workflow/rules/multilevel.smk"
+
+include: "workflow/rules/reliability.smk"

@@ -8,3 +8,5 @@ testthat::test_file("tests/testthat/test-smoothing.R",stop_on_failure=TRUE)
 testthat::test_file("tests/testthat/test-eda.R",stop_on_failure=TRUE)
 
 testthat::test_file("tests/testthat/test-multilevel.R",stop_on_failure=TRUE)
+
+testthat::test_file("tests/testthat/test-reliability.R",stop_on_failure=TRUE)

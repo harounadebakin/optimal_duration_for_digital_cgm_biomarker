@@ -1,0 +1,23 @@
+---
+title: 'Phase 7: Provisional duration-dependent functional reliability'
+format:
+  html:
+    embed-resources: true
+---
+
+```{r}
+#| include: false
+project_root <- normalizePath(
+  if (file.exists("Snakefile")) "." else "..",
+  mustWork = TRUE
+)
+stopifnot(file.exists(file.path(project_root, "Snakefile")))
+project_file <- function(path) file.path(project_root, path)
+```
+
+Candidate marginal REML estimates, not final accepted model results. Released-time positions are not verified biological clock time. Variances use the normalized grid inner product. The empirical rolling-window ratio is descriptive: participant means include finite-window error and overlapping windows are dependent. It is not an independent estimate of latent functional ICC. Disjoint-window RMSE uses the first two greedy disjoint windows per participant; disjoint does not imply independent. Threshold crossings are point estimates only. No sufficiency claim is made.
+
+```{r}
+knitr::kable(read.csv(project_file("results/reliability/thresholds.csv")))
+knitr::include_graphics(list.files(project_file("results/figures/phase7"),pattern='[.]png$',full.names=TRUE))
+```
