@@ -8,6 +8,7 @@ validate(sap_settings, "config/statistical_analysis.schema.yaml")
 
 rule all:
     input:
+        "results/reports/phase9.html",
         "results/reports/phase8.html",
         "results/provenance/archive_verification.json",
         "results/reports/phase0.html",
@@ -38,3 +39,5 @@ include: "workflow/rules/multilevel.smk"
 include: "workflow/rules/reliability.smk"
 
 include: "workflow/rules/phase8.smk"
+
+include: "workflow/rules/phase9.smk"
