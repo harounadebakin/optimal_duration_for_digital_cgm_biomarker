@@ -1,0 +1,52 @@
+digraph snakemake_dag {
+    graph[bgcolor=white, margin=0];
+    node[shape=box, style=rounded, fontname=sans,                 fontsize=10, penwidth=2];
+    edge[penwidth=2, color=grey];
+	0[label = "all", color = "0.00 0.6 0.85", style="rounded"];
+	1[label = "verify_archive", color = "0.62 0.6 0.85", style="rounded"];
+	2[label = "dataset_audit", color = "0.05 0.6 0.85", style="rounded"];
+	3[label = "phase3_feasibility", color = "0.29 0.6 0.85", style="rounded"];
+	4[label = "preprocessing", color = "0.48 0.6 0.85", style="rounded"];
+	5[label = "smoothing", color = "0.57 0.6 0.85", style="rounded"];
+	6[label = "phase4_figures", color = "0.33 0.6 0.85", style="rounded"];
+	7[label = "functional_eda", color = "0.10 0.6 0.85", style="rounded"];
+	8[label = "multilevel", color = "0.14 0.6 0.85", style="rounded"];
+	9[label = "reliability", color = "0.52 0.6 0.85", style="rounded"];
+	10[label = "phase10_readiness", color = "0.24 0.6 0.85", style="rounded"];
+	11[label = "phase8_analysis", color = "0.38 0.6 0.85", style="rounded"];
+	12[label = "phase9_analysis", color = "0.43 0.6 0.85", style="rounded"];
+	13[label = "phase10_analysis", color = "0.19 0.6 0.85", style="rounded"];
+	6 -> 0
+	1 -> 0
+	5 -> 0
+	4 -> 0
+	2 -> 0
+	9 -> 0
+	8 -> 0
+	7 -> 0
+	12 -> 0
+	3 -> 0
+	13 -> 0
+	11 -> 0
+	10 -> 0
+	1 -> 2
+	1 -> 3
+	3 -> 4
+	4 -> 5
+	5 -> 6
+	5 -> 7
+	7 -> 8
+	5 -> 8
+	5 -> 9
+	8 -> 9
+	5 -> 10
+	5 -> 11
+	10 -> 11
+	9 -> 11
+	5 -> 12
+	11 -> 12
+	4 -> 12
+	12 -> 13
+	5 -> 13
+	11 -> 13
+}            
