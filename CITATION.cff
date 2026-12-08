@@ -3,6 +3,7 @@ message: "If you use this work, please cite it as below."
 title: "How many CGM days are enough? Functional reliability of released-time glucose profiles"
 abstract: "A reproducible functional data analysis workflow for investigating the monitoring duration required for reliable continuous glucose monitoring profiles using the CGMacros dataset, multilevel functional modelling, functional intraclass correlation, bootstrap uncertainty quantification and sensitivity analyses."
 type: software
+DOI: 10.5072/zenodo.656762
 authors:
   - given-names: "Damailare Haroun"
     family-names: "Adebakin"

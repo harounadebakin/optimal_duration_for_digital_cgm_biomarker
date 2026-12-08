@@ -1,3 +1,5 @@
+[![DOI](https://sandbox.zenodo.org/badge/github/1477411527.svg)](https://handle.test.datacite.org/10.5072/zenodo.656761)
+
 # CGM functional reliability
 
 Functional data analysis of continuous glucose monitoring (CGM) trajectories
