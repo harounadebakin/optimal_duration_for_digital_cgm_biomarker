@@ -1,15 +1,11 @@
-# CGM Functional Reliability
+# CGM functional reliability
 
-Research question: how many consecutive CGM days reliably estimate a participant's expected 24-hour glucose profile? Primary metric: functional ICC. Phase 0 only; no empirical results.
+Research software for estimating the monitoring duration required for reliable functional glucose profiles. The manuscript and internal research records are maintained privately. Author: Damilare H Adebakin, Mohamed Bin Zayed University of Artificial Intelligence.
 
-## Quick start
+## Reproduction
 
-Use Linux x86-64 (Windows users can use WSL2). Install Pixi, then place the exact uploaded archive at `data/raw/cgmacros(1).zip`. The data are not bundled or downloaded automatically.
+See [reproduction instructions](docs/reproducibility.md). The workflow regenerates computational outputs and figures, not private manuscripts or narrative reports. The exact authorized CGMacros archive is required. Local scientific validation was completed; independent clean reproduction remains pending. Docker is an unverified alternative.
 
-```bash
-pixi run reproduce
-```
+## Licence and data
 
-At this checkpoint the command targets archive verification and the Phase 0 report only. The complete scientific pipeline will be added sequentially. The Pixi lockfile could not be generated in the authoring environment; first resolve with `pixi lock`, review and commit the resulting lockfile, then validate with `pixi run --locked reproduce`. Dependency availability is not yet verified. Docker intentionally requires a lockfile.
-
-See [reproduction guide](docs/reproducibility.qmd), [workflow](docs/workflow.qmd), [data policy](data/README.md), and [execution record](logs/phase0_validation.md). No simulation or external empirical dataset is permitted. Code license approval is pending.
+Original software: MIT, subject to applicable institutional rights. Dataset and third-party rights are separate. Do not redistribute data or derived outputs without authorization. The eventual publication citation will be added after publication.

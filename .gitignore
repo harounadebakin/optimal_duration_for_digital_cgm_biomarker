@@ -82,3 +82,58 @@ Thumbs.db
 /git_status.txt
 
 /.quarto/
+
+# Local release and audit outputs
+/phase11-results.zip
+/release-evidence/
+
+# Publication hygiene: local-only artifacts
+/.cache/
+/.Rproj.user/
+/.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+/.coverage
+/htmlcov/
+/.mypy_cache/
+*.7z
+*.tar
+*.tgz
+*.swp
+*.rds
+*.RDS
+*.rda
+*.RData
+*.pkl
+*.parquet
+*.sqlite
+*.sqlite3
+*.duckdb
+/.netrc
+/.git-credentials
+/credentials.json
+/secrets/
+/credentials/
+/repo-inspection.zip
+/cgm-publication-audit*/
+/cgm-final-review*/
+# Temporary authorization gate: remove only after approval.
+/validation/baseline/
+
+# Private research and publication material
+/analysis/
+/logs/
+/manuscript/
+/validation/baseline/
+/private/
+*.zip
+*.rds
+*.RDS
+*.rda
+*.parquet
+*.pkl
+*.pem
+*.key
+.env*
+.Renviron
+/secrets/
+/credentials/

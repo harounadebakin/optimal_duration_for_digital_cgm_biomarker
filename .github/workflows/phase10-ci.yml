@@ -1,46 +1,61 @@
-name: Locked environment and opt-in reproduction
+name: Clean scientific reproduction (authorized private repository)
 on:
   push:
-  pull_request:
+    branches: [main, master]
   workflow_dispatch:
-    inputs:
-      full_reproduction:
-        description: Run full workflow on authorized self-hosted Linux runner with exact archive
-        type: boolean
-        default: false
 permissions:
   contents: read
+concurrency:
+  group: cgm-reproduction-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: prefix-dev/setup-pixi@v0.8.1
-        with:
-          locked: true
-      - run: pixi run --locked test
-      - run: git diff --check
   reproduce:
-    if: github.event_name == 'workflow_dispatch' && inputs.full_reproduction
-    runs-on: [self-hosted, linux, cgm-reproduction]
-    timeout-minutes: 720
+    if: github.event.repository.private && vars.CGM_REPRODUCE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      CGM_CORES: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      BLIS_NUM_THREADS: '1'
+      TZ: Asia/Dubai
     steps:
       - uses: actions/checkout@v4
         with:
-          clean: true
+          persist-credentials: false
       - uses: prefix-dev/setup-pixi@v0.8.1
         with:
           locked: true
-      - name: Verify authorized local archive
+      - name: Retrieve authorized exact archive
         env:
-          ARCHIVE: ${{ vars.CGM_ARCHIVE_PATH }}
+          ARCHIVE_URL: ${{ secrets.CGM_ARCHIVE_URL }}
         run: |
-          test -n "$ARCHIVE"
+          test -n "$ARCHIVE_URL"
           mkdir -p data/raw
-          cp "$ARCHIVE" 'data/raw/cgmacros(1).zip'
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 --output 'data/raw/cgmacros(1).zip' "$ARCHIVE_URL"
           echo '9279358e4084a56a27ccb2ab75e9dc3e46033ca381300fc51d2c9f0db3d2a30a  data/raw/cgmacros(1).zip' | sha256sum -c -
+          test ! -e results/phase8_checkpoints
+          test ! -e results/phase9_focused_checkpoints
+      - name: Retrieve authorized private reference tables
+        env:
+          BASELINE_URL: ${{ secrets.CGM_BASELINE_URL }}
+          BASELINE_SHA256: ${{ secrets.CGM_BASELINE_SHA256 }}
+        run: |
+          test -n "$BASELINE_URL"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --output "$RUNNER_TEMP/cgm-baseline.zip" "$BASELINE_URL"
+          python workflow/scripts/fetch_baseline.py "$RUNNER_TEMP/cgm-baseline.zip" "$BASELINE_SHA256"
       - run: pixi run --locked dry-run
-      - run: pixi run --locked test
+      - run: pixi run --locked test-python
       - run: pixi run --locked snakemake --cores 2 --rerun-incomplete
       - run: pixi run --locked reproduce
       - run: pixi run --locked test
+      - run: pixi run --locked python workflow/scripts/validate_closure.py
+      - run: pixi run --locked python workflow/scripts/compare_release.py
+      - name: Verify checkpoint counts
+        run: |
+          test "$(find results/phase8_checkpoints -name 'rep_*.rds' -type f | wc -l)" -eq 2000
+          test "$(find results/phase9_focused_checkpoints -name 'rep_*.rds' -type f | wc -l)" -eq 4000
+          git diff --exit-code
+          git diff --cached --exit-code
+          echo 'Clean scientific reproduction and aggregate comparison passed' >> "$GITHUB_STEP_SUMMARY"

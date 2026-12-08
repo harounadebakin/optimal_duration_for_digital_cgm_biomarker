@@ -1,3 +1,0 @@
-# Phase 1 checkpoint
-
-Archive checksum independently verified against Phase 0. Source headers and supplied dictionaries inspected. R, Pixi, Snakemake and Quarto unavailable in authoring environment; R audit, tests and report have NOT been executed. No numerical audit output is bundled. User's local Phase 0 ABI fix was reported successful; local manifest and lockfile were not supplied. Preserve them when applying this update. UTC is only a parsing convention. Coverage thresholds 70/80/90/100% are exploratory; range 40–400 is dictionary-based. No native sampling or clinical classification inferred.

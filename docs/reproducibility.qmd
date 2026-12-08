@@ -1,4 +1,0 @@
----
-title: "Reproduction guide"
----
-Install Pixi on Linux x86-64. Place the exact archive in `data/raw/`. Run `pixi lock` to resolve the initial environment (not yet tested), then `pixi run --locked reproduce`. Once the lockfile is committed, `pixi run reproduce` is the standard entry point. Docker is an alternative after its base image and lockfile are validated. Run from the repository root. See README for current limitations.

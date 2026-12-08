@@ -1,5 +1,0 @@
-# Provenance and interpretation
-The uploaded DataDictionary.pdf describes timestamps as randomly shifted. It does not specify the shift granularity or confirm clock-time preservation. Use released-time profiles, not biological circadian profiles. Uploaded archive SHA256: 9279358e4084a56a27ccb2ab75e9dc3e46033ca381300fc51d2c9f0db3d2a30a. Official release equivalence and licensing require independent confirmation. Do not publish raw data or checkpoints to GitHub. The trace moment benchmark is post-primary and assumes independent days; it is not a replacement for the prespecified model.
-
-## Official release check (2026-12-07)
-PhysioNet v1.0.0 (https://physionet.org/content/cgmacros/1.0.0/, DOI 10.13026/3z8q-x658) lists CC BY-NC-SA 4.0 and an archive CGMacros_dateshifted365.zip of 657187340 bytes. The supplied archive is 47966662 bytes; byte equivalence is not established. Do not substitute the official archive for the exact input or claim equivalence. The official filename alone does not establish time-of-day preservation. Software license remains subject to author approval; no data relicensing is implied.

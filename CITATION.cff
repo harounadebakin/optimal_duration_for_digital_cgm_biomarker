@@ -1,7 +1,10 @@
 cff-version: 1.2.0
-message: "Citation metadata is provisional; confirm authorship before publication."
-title: "How Many CGM Days Are Enough? A Functional Reliability Analysis of Continuous Glucose Monitoring Trajectories"
+message: "If you use this software, please cite it using the metadata below."
+title: "How many CGM days are enough? Functional reliability of released-time glucose profiles"
 type: software
-version: 0.0.1
+version: 1.0.0-rc.1
+license: MIT
 authors:
-  - name: "CGM Functional Reliability project (provisional attribution)"
+  - family-names: Adebakin
+    given-names: Damilare H
+    affiliation: Mohamed Bin Zayed University of Artificial Intelligence

@@ -1,1 +1,0 @@
-Require 264 candidates, 66 per device/basis, finite diagnostics, reciprocal condition numbers >1e-12, selected minimum CV RMSE, and all original tests. Review boundary and peak diagnostics; no automatic scientific approval.

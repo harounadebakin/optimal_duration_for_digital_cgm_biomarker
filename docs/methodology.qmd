@@ -1,4 +1,0 @@
----
-title: "Methodology"
----
-Primary estimand: expected individual 24-hour glucose profile. Primary outcome: duration-dependent functional ICC. The exact covariance model, thresholds, eligibility and smoothing decisions will be prespecified in Phase 2 after the data audit. No empirical estimates exist yet.

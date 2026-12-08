@@ -30,4 +30,3 @@ test = { depends-on = ["test-python", "test-r"] }
 dry-run = "snakemake --cores 1 --dry-run"
 lint = "snakemake --lint"
 dag = "snakemake --dag"
-docs = "quarto render docs"

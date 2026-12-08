@@ -1,5 +1,7 @@
-name: Infrastructure checks
-on: [push, pull_request]
+name: Source checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   static:
     runs-on: ubuntu-latest
@@ -10,15 +12,9 @@ jobs:
           python-version: '3.12'
       - run: python -m compileall -q workflow/scripts tests
       - run: python -m unittest discover -s tests -v
-  locked-workflow:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: prefix-dev/setup-pixi@v0.8.1
-        if: ${{ hashFiles('pixi.lock') != '' }}
+      - run: git diff --check
+      - name: Install locked environment
+        uses: prefix-dev/setup-pixi@v0.8.1
         with:
           locked: true
-      - if: ${{ hashFiles('pixi.lock') != '' }}
-        run: pixi run lint
-      - if: ${{ hashFiles('pixi.lock') != '' }}
-        run: pixi run docs
+      - run: pixi run --locked Rscript --vanilla -e 'library(fda); library(refund); library(testthat); library(ggplot2)'

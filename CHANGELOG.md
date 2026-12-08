@@ -1,6 +1,8 @@
 # Changelog
-## 0.0.1 — Phase 0
-Initial infrastructure, archive checksum, integrity verification and documentation. Full software environment and workflow execution remain unverified.
 
-## Unreleased — Phase 2
-Dataset audit and conditionally approved SAP; configuration validation, bibliography and operational preprocessing proposals. Local execution of earlier workflow reported successful; updated workflow pending validation.
+## 1.0.0-rc.1 (candidate)
+
+- Completed scientific development and local numerical validation.
+- Separated computational reproduction from private manuscript and research records.
+- Retained locked dependencies, scientific tests and automated reproduction configuration.
+- Independent clean reproduction and publication permissions remain pending.
