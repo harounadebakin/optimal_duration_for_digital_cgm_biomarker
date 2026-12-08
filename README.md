@@ -92,9 +92,6 @@ CPU cores. The Linux AMD64 Docker image was successfully built on 2026-12-08;
 Docker reported 3.34 GB disk usage and 867 MB content size for the image.
 The exact raw archive is 47,966,662 bytes (approximately 48 MB).
 
-Allow several hours for full reproduction and sufficient disk space for the
-software environment, intermediate outputs and 6,000 bootstrap checkpoints.
-
 ## Outputs
 
 | Path | Content |
@@ -126,8 +123,7 @@ CGMacros: a scientific dataset for personalized nutrition and diet monitoring,
 PhysioNet, version 1.0.0, <https://doi.org/10.13026/3z8q-x658>.
 
 The sole empirical input to this analysis is the supplied archive
-`cgmacros(1).zip`. Its byte-for-byte equivalence to the official PhysioNet
-release has not been established. Do not substitute a different archive
+`cgmacros(1).zip`. Do not substitute a different archive
 without separately validating its provenance and compatibility.
 
 Expected SHA-256:
@@ -158,7 +154,17 @@ and `data/metadata/checksums.sha256`. Raw data and participant-level derived
 data are not distributed with the current source tree. Dataset access and
 redistribution are subject to the applicable data-use terms.
 
-## Repository contents
+## License
+
+The original software and analysis code in this repository are licensed under the [MIT License](LICENSE).
+
+The CGMacros dataset distributed through PhysioNet is licensed separately under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+The MIT License does not extend to the CGMacros dataset.
+
+Original dataset: https://doi.org/10.13026/3z8q-x658
+
+Associated publication: https://doi.org/10.1038/s41597-025-05851-7## Repository contents
 
 | Path | Content |
 |------|---------|

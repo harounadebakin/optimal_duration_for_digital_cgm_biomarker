@@ -1,2 +1,8 @@
 # Code of conduct
-Treat contributors respectfully. Harassment, discrimination, threats and disclosure of private participant information are unacceptable. Report concerns privately to the repository maintainer through an approved contact channel (to be established before public release). Maintainers should review reports fairly, protect confidentiality and take proportionate action. This is an interim project policy.
+
+Everyone taking part in this project (issues, pull requests, discussions)
+follows the Contributor Covenant, version 3.0:
+<https://www.contributor-covenant.org/version/3/0/code_of_conduct/>.
+
+Report unacceptable behaviour to harounadebakin@gmail.com. Reports are handled
+confidentially.
