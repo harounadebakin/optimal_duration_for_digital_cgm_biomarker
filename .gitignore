@@ -141,3 +141,7 @@ Thumbs.db
 /data/raw/
 /data/interim/
 /data/processed/
+
+/containers/*.tar.gz
+
+/containers/*.tar.gz.sha256
