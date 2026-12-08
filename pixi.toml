@@ -20,9 +20,11 @@ jsonschema = "*"
 pyyaml = "*"
 r-matrix = { version = "==1.7_5", build = "r45h0e4624f_0" }
 r-lme4 = { version = "==2.0_6", build = "r45h3697838_0" }
+gdown = "5.2.0.*"
 
 [tasks]
-reproduce = "snakemake --cores 1 --rerun-incomplete"
+acquire-data = "python workflow/scripts/acquire_data.py"
+reproduce = { cmd = "snakemake --cores 1 --rerun-incomplete", depends-on = ["acquire-data"] }
 verify = "snakemake --cores 1 verify_archive"
 test-python = "python -m unittest discover -s tests -v"
 test-r = "Rscript --vanilla workflow/scripts/test_audit.R"

@@ -1,10 +1,46 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the metadata below."
+message: "If you use this work, please cite it as below."
 title: "How many CGM days are enough? Functional reliability of released-time glucose profiles"
+abstract: "A reproducible functional data analysis workflow for investigating the monitoring duration required for reliable continuous glucose monitoring profiles using the CGMacros dataset, multilevel functional modelling, functional intraclass correlation, bootstrap uncertainty quantification and sensitivity analyses."
 type: software
-version: 1.0.0-rc.1
-license: MIT
 authors:
-  - family-names: Adebakin
-    given-names: Damilare H
-    affiliation: Mohamed Bin Zayed University of Artificial Intelligence
+  - given-names: "Damailare Haroun"
+    family-names: "Adebakin"
+    email: harounadebakin@gmail.com
+    orcid: "https://orcid.org/0009-0004-3528-3394"
+repository-code: "https://github.com/harounadebakin/optimal_duration_for_digital_cgm_biomarker"
+license: MIT
+version: "1.0.1"
+keywords:
+  - continuous glucose monitoring
+  - functional data analysis
+  - functional intraclass correlation
+  - digital biomarkers
+  - monitoring duration
+  - reliability
+  - CGMacros
+  - reproducibility
+references:
+  - type: article
+    title: "CGMacros: a pilot scientific dataset for personalized nutrition and diet monitoring"
+    authors:
+      - family-names: "Das"
+        given-names: "Anurag"
+      - family-names: "Kerr"
+        given-names: "David"
+      - family-names: "Glantz"
+        given-names: "Namino"
+      - family-names: "Bevier"
+        given-names: "Wendy"
+      - family-names: "Santiago"
+        given-names: "Rony"
+      - family-names: "Gutierrez-Osuna"
+        given-names: "Ricardo"
+      - family-names: "Mortazavi"
+        given-names: "Bobak J."
+    journal: "Scientific Data"
+    volume: 12
+    issue: 1
+    article-number: 1557
+    year: 2025
+    doi: "10.1038/s41597-025-05851-7"

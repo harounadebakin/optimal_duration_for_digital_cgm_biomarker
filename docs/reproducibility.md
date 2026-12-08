@@ -1,9 +1,8 @@
 # Reproduction
 
-Linux x86-64 with Pixi. Obtain authorized access to the exact original archive and place it at `data/raw/cgmacros(1).zip`. SHA-256: `9279358e4084a56a27ccb2ab75e9dc3e46033ca381300fc51d2c9f0db3d2a30a`. Do not substitute a different archive.
+Linux x86-64 with Pixi. Authorized users can acquire the exact original archive automatically using `pixi run --locked reproduce`. The acquisition task downloads missing data to `data/raw/cgmacros(1).zip` and verifies its integrity. An existing valid archive is reused. SHA-256: `9279358e4084a56a27ccb2ab75e9dc3e46033ca381300fc51d2c9f0db3d2a30a`. Do not substitute a different archive.
 
 ```sh
-pixi install --locked
 pixi run --locked dry-run
 pixi run --locked test-python
 CGM_CORES=2 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 TZ=Asia/Dubai pixi run --locked snakemake --cores 2 --rerun-incomplete
