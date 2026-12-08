@@ -137,3 +137,7 @@ Thumbs.db
 .Renviron
 /secrets/
 /credentials/
+
+/data/raw/
+/data/interim/
+/data/processed/
