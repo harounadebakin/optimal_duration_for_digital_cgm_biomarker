@@ -25,31 +25,64 @@ in Das et al. (2025), *Scientific Data* 12:1557,
 
 ## Reproduce the results
 
-Requirements: [Pixi](https://pixi.prefix.dev/latest/) (version 0.84.2 was used
-for the current container build), an internet connection for dependency
-installation, and authorized access to the exact CGMacros archive described
-below. The locked environment targets Linux x86-64 (`linux-64`); on Windows,
-use Ubuntu through WSL2. Native Windows and macOS environments have not been
-validated. No separate R or Python installation is needed.
+Both methods require authorized access to the exact CGMacros archive described
+below and an internet connection for initial downloads. No separate R or Python
+installation is needed.
 
-From a clone of this repository, run:
+### Platform compatibility
+
+| Operating system | Reproduction method |
+|---|---|
+| Linux (x86-64) | Pixi or Docker |
+| Windows (x86-64) | Pixi via Ubuntu/WSL2 or Docker Desktop |
+| macOS (Intel and Apple Silicon) | Docker Desktop |
+
+**Why Docker on macOS?** The locked Pixi environment targets `linux-64`.
+Native Apple Silicon (`osx-arm64`) dependency resolution failed because
+`r-refund` requires `r-rlrsim` (RLRsim), for which no compatible candidate
+was found in the configured Conda channels under R 4.5.
+
+### Option 1: Pixi (Linux and Windows WSL2)
+
+Install [Pixi](https://pixi.prefix.dev/latest/) (version 0.84.2 was used
+for the container build). From the cloned repository root, run:
 
 ```bash
 pixi run --locked reproduce
 ```
 
-This single command initializes the locked software environment,
-automatically acquires the original CGMacros archive if missing,
-verifies its SHA-256 checksum and executes the Snakemake workflow.
+### Option 2: Docker Desktop (macOS and Windows; Docker also works on Linux)
 
-A valid existing archive is reused without downloading it again.
-Invalid or corrupted archives are rejected before scientific
-computation begins.
+Install and start [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+(or Docker Engine on Linux). From the cloned repository root, in a Bash or
+Zsh terminal, run:
 
-`pixi run --locked reproduce` uses the software versions in `pixi.lock`,
-checks the supplied archive's integrity and runs the Snakemake computational
-workflow. It regenerates the analysis outputs and figures, including 2,000
-primary and 4,000 sensitivity bootstrap replicates. The raw archive is automatically downloaded when missing.
+```bash
+mkdir -p data/raw results && docker run --rm --platform linux/amd64 \
+    --mount "type=bind,source=$PWD/data/raw,target=/project/data/raw" \
+    --mount "type=bind,source=$PWD/results,target=/project/results" \
+    ghcr.io/harounadebakin/cgm-functional-reliability:1.0.1
+```
+
+On Windows, use a WSL2 terminal with Docker integration enabled.
+The `--platform linux/amd64` flag selects the original Linux architecture,
+using emulation on Apple Silicon. The registry command requires access to
+version 1.0.1; if unavailable, build or load the image locally as described below.
+
+### What the reproduction command does
+
+Both methods use the software versions in `pixi.lock`, automatically acquire
+and verify the original CGMacros archive if missing, and execute the Snakemake
+workflow. A valid existing archive is reused; invalid or corrupted archives
+are rejected before scientific computation begins. The workflow regenerates
+analysis outputs and figures in `results/`, including 2,000 primary and 4,000
+sensitivity bootstrap replicates.
+
+**Validation status:** Local scientific validation and Docker smoke testing
+have been completed. Independent clean-environment reproduction and macOS
+container execution remain to be validated.
+
+### Other workflow commands
 
 Other entry points: `pixi run --locked verify` (archive integrity),
 `pixi run --locked dry-run` (workflow planning), `pixi run --locked test`
@@ -58,8 +91,9 @@ Other entry points: `pixi run --locked verify` (archive integrity),
 See [docs/reproducibility.md](docs/reproducibility.md) for the complete
 reproduction and numerical validation procedure.
 
-A Linux AMD64 container image of the pipeline environment can be built from
-the root-level `Dockerfile`:
+### Build or load the Docker image locally
+
+A Linux AMD64 container image can be built from the root-level `Dockerfile`:
 
 ```bash
 docker build --platform linux/amd64 -f Dockerfile \
@@ -67,24 +101,26 @@ docker build --platform linux/amd64 -f Dockerfile \
 ```
 
 Version 1.0.0 was built successfully using Pixi 0.84.2 and published to
-GitHub Container Registry. Version 1.0.1 adds automated data acquisition. An offline image archive, when supplied, can be
-loaded without reinstalling dependencies:
+GitHub Container Registry. Version 1.0.1 adds automated data acquisition.
+An offline image archive, when supplied, can be loaded without reinstalling
+dependencies:
 
 ```bash
 docker load -i cgm-functional-reliability_1.0.1.tar.gz
 ```
 
-The image's default entrypoint runs the reproduction workflow. Authorized
-input data must be supplied separately. For example, from the repository
-root, after creating the local output directory:
+After building or loading the image, run:
 
 ```bash
-mkdir -p data/raw results
-docker run --rm --platform linux/amd64 \
+mkdir -p data/raw results && docker run --rm --platform linux/amd64 \
     --mount "type=bind,source=$PWD/data/raw,target=/project/data/raw" \
     --mount "type=bind,source=$PWD/results,target=/project/results" \
     cgm-functional-reliability:1.0.1
 ```
+
+The image's default entrypoint runs the reproduction workflow. The dataset
+is not bundled in the image; authorized data are acquired automatically or
+reused from the mounted raw-data directory.
 
 ## Hardware
 
@@ -162,11 +198,11 @@ The original software and analysis code in this repository are licensed under th
 
 The CGMacros dataset distributed through PhysioNet is licensed separately under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-The MIT License does not extend to the CGMacros dataset.
-
 Original dataset: https://doi.org/10.13026/3z8q-x658
 
-Associated publication: https://doi.org/10.1038/s41597-025-05851-7## Repository contents
+Associated publication: https://doi.org/10.1038/s41597-025-05851-7
+
+## Repository contents
 
 | Path | Content |
 |------|---------|
@@ -191,14 +227,8 @@ See [docs/reproducibility.md](docs/reproducibility.md) for execution details.
 See [CITATION.cff](CITATION.cff) (GitHub: "Cite this repository"). The associated
 publication citation will be added when available.
 
-## License
-
-Original software: MIT ([LICENSE](LICENSE)), subject to applicable
-institutional rights. Dataset and third-party material are governed by their
-respective terms.
-
 ## Contact
 
 Questions and problems: open an issue on GitHub. Contributions: see
-[CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows
+[CONTRIBUTING.md](CONTRIBUTING.md). Please ensure to follow the code of conduct: see
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
