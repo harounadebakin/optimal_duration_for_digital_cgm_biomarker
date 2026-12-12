@@ -2,13 +2,14 @@
 
 # CGM functional reliability
 
-Functional data analysis of continuous glucose monitoring (CGM) trajectories
-from the CGMacros dataset. Question: how many consecutive days of CGM are
-needed to obtain a reliable estimate of a participant's glucose profile, and
-is the answer robust to the device, functional representation and statistical
-model used?
+This study utilizes functional data analysis to investigate continuous glucose monitoring (CGM) profiles
+from the CGMacros dataset. 
 
-The analysis uses R (`fda` and `refund`), functional smoothing, multilevel
+Question: How many consecutive days of CGM are needed to obtain a reliable estimate of a participant's glucose profile?
+
+
+The methodology of the study ensures robustness to the device, functional representation and statistical
+model used. The analysis uses R (`fda` and `refund`), functional smoothing, multilevel
 functional modelling and the functional intraclass correlation coefficient
 (fICC). Reliability is evaluated over one to nine consecutive eligible days,
 with uncertainty quantified using participant-level bootstrap resampling.
